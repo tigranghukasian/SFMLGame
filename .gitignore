@@ -1,0 +1,23 @@
+# CMake build folders
+build/
+cmake-build-*/
+out/
+
+# JetBrains Rider
+.idea/
+*.DotSettings.user
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Compiled files (in case any end up outside build/)
+*.exe
+*.pdb
+*.obj
+*.ilk
+
+# OS junk
+Thumbs.db
+.DS_Store
