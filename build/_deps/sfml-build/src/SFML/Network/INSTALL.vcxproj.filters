@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\build\CMakeFiles\73b4bc27dd5b40d1319c36a227fb7640\INSTALL_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{F0D2164A-63A7-3E1D-A5B1-EFB3A6C76A7A}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

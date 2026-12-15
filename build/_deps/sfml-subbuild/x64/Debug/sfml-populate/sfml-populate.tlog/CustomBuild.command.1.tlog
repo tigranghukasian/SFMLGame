@@ -1,0 +1,150 @@
+^C:\USERS\URAKH\DOCUMENTS\LABAUNREALCOURSE\SFMLGAME\BUILD\_DEPS\SFML-SUBBUILD\CMAKEFILES\4ED7B4848EACC54C621AF1D828C9E1ED\SFML-POPULATE-MKDIR.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -Dcfgdir=/Debug -P C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/sfml-populate-prefix/tmp/sfml-populate-mkdirs.cmake
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/Debug/sfml-populate-mkdir
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\URAKH\DOCUMENTS\LABAUNREALCOURSE\SFMLGAME\BUILD\_DEPS\SFML-SUBBUILD\CMAKEFILES\4ED7B4848EACC54C621AF1D828C9E1ED\SFML-POPULATE-DOWNLOAD.RULE
+setlocal
+cd C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\build\_deps
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/sfml-populate-prefix/tmp/sfml-populate-gitclone.cmake
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/Debug/sfml-populate-download
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\URAKH\DOCUMENTS\LABAUNREALCOURSE\SFMLGAME\BUILD\_DEPS\SFML-SUBBUILD\CMAKEFILES\4ED7B4848EACC54C621AF1D828C9E1ED\SFML-POPULATE-UPDATE.RULE
+setlocal
+cd C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\build\_deps\sfml-src
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -Dcan_fetch=YES -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/sfml-populate-prefix/tmp/sfml-populate-gitupdate.cmake
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\URAKH\DOCUMENTS\LABAUNREALCOURSE\SFMLGAME\BUILD\_DEPS\SFML-SUBBUILD\CMAKEFILES\4ED7B4848EACC54C621AF1D828C9E1ED\SFML-POPULATE-PATCH.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/Debug/sfml-populate-patch
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\URAKH\DOCUMENTS\LABAUNREALCOURSE\SFMLGAME\BUILD\_DEPS\SFML-SUBBUILD\CMAKEFILES\4ED7B4848EACC54C621AF1D828C9E1ED\SFML-POPULATE-CONFIGURE.RULE
+setlocal
+cd C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\build\_deps\sfml-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/Debug/sfml-populate-configure
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\URAKH\DOCUMENTS\LABAUNREALCOURSE\SFMLGAME\BUILD\_DEPS\SFML-SUBBUILD\CMAKEFILES\4ED7B4848EACC54C621AF1D828C9E1ED\SFML-POPULATE-BUILD.RULE
+setlocal
+cd C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\build\_deps\sfml-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/Debug/sfml-populate-build
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\URAKH\DOCUMENTS\LABAUNREALCOURSE\SFMLGAME\BUILD\_DEPS\SFML-SUBBUILD\CMAKEFILES\4ED7B4848EACC54C621AF1D828C9E1ED\SFML-POPULATE-INSTALL.RULE
+setlocal
+cd C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\build\_deps\sfml-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/Debug/sfml-populate-install
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\URAKH\DOCUMENTS\LABAUNREALCOURSE\SFMLGAME\BUILD\_DEPS\SFML-SUBBUILD\CMAKEFILES\4ED7B4848EACC54C621AF1D828C9E1ED\SFML-POPULATE-TEST.RULE
+setlocal
+cd C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\build\_deps\sfml-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/Debug/sfml-populate-test
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\URAKH\DOCUMENTS\LABAUNREALCOURSE\SFMLGAME\BUILD\_DEPS\SFML-SUBBUILD\CMAKEFILES\E30A01104F88B13BAF0471A074F9E86F\SFML-POPULATE-COMPLETE.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E make_directory C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/CMakeFiles/Debug
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/CMakeFiles/Debug/sfml-populate-complete
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/Debug/sfml-populate-done
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\URAKH\DOCUMENTS\LABAUNREALCOURSE\SFMLGAME\BUILD\_DEPS\SFML-SUBBUILD\CMAKEFILES\27DDB379AD7CC8AF1957E7B257403FE8\SFML-POPULATE.RULE
+setlocal
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\URAKH\DOCUMENTS\LABAUNREALCOURSE\SFMLGAME\BUILD\_DEPS\SFML-SUBBUILD\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild -BC:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild --check-stamp-file C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/sfml-subbuild/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

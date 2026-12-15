@@ -1,0 +1,1 @@
+C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\build\_deps\sheenbidi-build\SheenBidi.dir\Debug\SheenBidi.lib

@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\BlockTile.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Game.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\LevelScene.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Player.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Scene.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\SelectorScene.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Tile.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\BlockTile.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Game.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\LevelScene.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Player.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Scene.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\SelectorScene.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Tile.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\build\_deps\json-src\nlohmann_json.natvis" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{F696F25F-7B7B-36F1-962C-C59F738090FC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{B99F4029-9DA2-3E9F-B82D-1020A442CBDA}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
