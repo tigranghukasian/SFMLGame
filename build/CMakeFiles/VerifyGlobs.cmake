@@ -4,13 +4,23 @@
 # SOURCES at CMakeLists.txt:23 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/*.cpp")
 set(OLD_GLOB
-  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/BlockTile.cpp"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Block.cpp"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/BoxCollisionComponent.cpp"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Coin.cpp"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/CollisionComponent.cpp"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Countdown.cpp"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Enemy.cpp"
   "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Game.cpp"
   "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/LevelScene.cpp"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/LevelSelect.cpp"
   "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Player.cpp"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/PlayerData.cpp"
   "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Scene.cpp"
   "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/SelectorScene.cpp"
-  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Tile.cpp"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Spike.cpp"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/TileObject.cpp"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/TriangleCollisionComponent.cpp"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/UIButton.cpp"
   "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/main.cpp"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
@@ -37,13 +47,23 @@ endif()
 # SOURCES at CMakeLists.txt:23 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/*.h")
 set(OLD_GLOB
-  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/BlockTile.h"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Block.h"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/BoxCollisionComponent.h"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Coin.h"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/CollisionComponent.h"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Countdown.h"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Enemy.h"
   "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Game.h"
   "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/LevelScene.h"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/LevelSelect.h"
   "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Player.h"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/PlayerData.h"
   "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Scene.h"
   "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/SelectorScene.h"
-  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Tile.h"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/Spike.h"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/TileObject.h"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/TriangleCollisionComponent.h"
+  "C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/src/UIButton.h"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   message("-- GLOB mismatch!")

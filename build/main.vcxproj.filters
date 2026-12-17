@@ -1,7 +1,22 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\BlockTile.cpp">
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Block.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\BoxCollisionComponent.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Coin.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\CollisionComponent.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Countdown.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Enemy.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Game.cpp">
@@ -10,7 +25,13 @@
     <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\LevelScene.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\LevelSelect.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Player.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\PlayerData.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Scene.cpp">
@@ -19,7 +40,16 @@
     <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\SelectorScene.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Tile.cpp">
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Spike.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\TileObject.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\TriangleCollisionComponent.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\UIButton.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\main.cpp">
@@ -27,7 +57,22 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\BlockTile.h">
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Block.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\BoxCollisionComponent.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Coin.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\CollisionComponent.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Countdown.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Enemy.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Game.h">
@@ -36,7 +81,13 @@
     <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\LevelScene.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\LevelSelect.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Player.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\PlayerData.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Scene.h">
@@ -45,7 +96,16 @@
     <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\SelectorScene.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Tile.h">
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Spike.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\TileObject.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\TriangleCollisionComponent.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\UIButton.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

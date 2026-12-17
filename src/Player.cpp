@@ -3,6 +3,9 @@
 
 #include <iostream>
 
+#include "Coin.h"
+#include "Enemy.h"
+#include "Spike.h"
 #include "SFML/Graphics/RenderTarget.hpp"
 
 Player::Player(LevelScene* scene): texture("Assets/Player.png"), sprite(texture)
@@ -10,6 +13,7 @@ Player::Player(LevelScene* scene): texture("Assets/Player.png"), sprite(texture)
     currentLevelScene = scene;
     sprite.setScale(sf::Vector2f(32.f/256.f, 32.f/256.f));
     initPhysics();
+    damageCountdown = Countdown(0.5f);
 }
 
 void Player::initPhysics()
@@ -18,7 +22,7 @@ void Player::initPhysics()
     acceleration = 1500.f;
     drag = 10.f;
     velocityMin = 5.f;
-    jumpAcceleration = 550.f;
+    jumpAcceleration = 650.f;
     gravity = 1500.f;
     maxFallSpeed = 1000.f;
 }
@@ -64,7 +68,7 @@ void Player::updatePhysics()
     }
        
     
-    std::cout << velocity.x << " : " << velocity.y << std::endl;
+    //std::cout << velocity.x << " : " << velocity.y << std::endl;
     //Decelaration
     if (moveInput.x == 0.f)
     {
@@ -99,17 +103,23 @@ void Player::updatePhysics()
     {
         if (!tile) 
             continue;
-        if (const auto overlap = sprite.getGlobalBounds().findIntersection(tile->getBounds()))
+       
+        
+        if (const auto push = tile->getCollisionComponentOverlap(sprite.getGlobalBounds()))
         {
-            if (velocity.x > 0.f)
+            checkCollisionCustomAction(tile.get());
+            
+             
+            if (tile->isTrigger == true) 
+                continue;
+            
+            if (std::abs(push->x) <= std::abs(push->y))
+                continue;
+            sprite.move(*push);
+            if (push->x * velocity.x < 0.f)
             {
-                sprite.move(sf::Vector2f(-overlap->size.x,0));
+                velocity.x = 0.f;
             }
-            else if (velocity.x < 0.f)
-            {
-                sprite.move(sf::Vector2f(overlap->size.x,0));
-            }
-            velocity.x = 0;
         }
     }
     isGrounded = false;
@@ -119,25 +129,83 @@ void Player::updatePhysics()
     {
         if (!tile) 
             continue;
-        if (const auto overlap = sprite.getGlobalBounds().findIntersection(tile->getBounds()))
+        
+        
+        if (const auto push = tile->getCollisionComponentOverlap(sprite.getGlobalBounds()))
         {
-            if (velocity.y > 0.f)
+            checkCollisionCustomAction(tile.get());
+            if (tile->isTrigger == true) 
+                continue;
+            
+            if (std::abs(push->y) < std::abs(push->x))
+                continue;
+            
+            sprite.move(*push);
+            if (push->y * velocity.y < 0.f)
+            {
+                velocity.y = 0.f;
+            }
+            if (push->y < 0.f)
             {
                 isGrounded = true;
-                sprite.move(sf::Vector2f(0, -overlap->size.y ));
+                velocity.y = 0.f;
             }
-            else if (velocity.y < 0.f)
+            else if (push->y > 0.f)            // pushed down: hit a ceiling
             {
-                sprite.move(sf::Vector2f(0, overlap->size.y));
+                if (velocity.y < 0.f)
+                    velocity.y = 0.f;
             }
-            velocity.y = 0;
         }
     }
-    
-    
-    
    
 }
+
+void Player::checkCollisionCustomAction(TileObject* tileObject)
+{
+    if (tileObject && tileObject->destroyed == true)
+    {
+        return;
+    }
+    if (dynamic_cast<Spike*>(tileObject) && damageCountdown.isFinished())
+    {
+        damageCountdown.Finish();
+        updateHealth(-1);
+        //std::cout << "Damage" << std::endl;
+    }
+    if (dynamic_cast<Coin*>(tileObject))
+    {
+        //Delete tileObject
+        tileObject->destroyed = true;
+        currentLevelScene->getPlayerData()->coins++;
+    }
+    if (dynamic_cast<Enemy*>(tileObject) && damageCountdown.isFinished())
+    {
+        damageCountdown.Finish();
+        updateHealth(-1);
+        //std::cout << "Damage" << std::endl;
+    }
+}
+
+int Player::getHealth() const
+{
+    return health;
+}
+
+void Player::updateHealth(int changeAmount)
+{
+    health += changeAmount;
+    if (changeAmount <= 0)
+    {
+        sprite.setColor(sf::Color::Red);
+    }
+    if (health <= 0)
+    {
+        health = 0;
+        //Lose Screen
+        currentLevelScene->loseScreen();
+    }
+}
+
 
 void Player::update(sf::Time deltaTime)
 {
@@ -151,6 +219,17 @@ void Player::update(sf::Time deltaTime)
     
     updateMovement();
     updatePhysics();
+    damageCountdown.update(deltaTime.asSeconds());
+    
+    if (currentLevelScene->isPointUnderMap(sprite.getPosition()))
+    {
+        updateHealth(-10);
+    }
+    if (damageCountdown.isFinished())
+    {
+        sprite.setColor(sf::Color::White);
+    }
+    //std::cout << sprite.getPosition().x << " : " << sprite.getPosition().y << std::endl;
 }
 
 void Player::render(sf::RenderTarget& target)

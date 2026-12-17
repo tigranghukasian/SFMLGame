@@ -1,25 +1,30 @@
 ﻿#pragma once
+#include <functional>
+
 #include "SFML/Graphics/Sprite.hpp"
 #include "SFML/Graphics/Texture.hpp"
 
-class Tile
+namespace sf
 {
+    class Event;
+}
+
+class LevelSelect
+{
+    //variables
     
-//Variables 
-protected:
-    
+private:
     sf::Texture texture;
     sf::Sprite sprite = sf::Sprite(texture);
+    std::function<void()> onClick;
     
-    int x;
-    int y;
-//constdest
+    //constdest
 public:
-    Tile(const float x, const float y);
+    LevelSelect(int levelId, std::function<void()>);
     
-//functions
-public: 
+    //functions
+    
     void setPosition(sf::Vector2f position);
     void render(sf::RenderTarget& target);
-    sf::FloatRect getBounds();
+    void handleEvents(const sf::Event& event);
 };

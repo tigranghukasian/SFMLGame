@@ -4,16 +4,30 @@
 #include <iostream>
 #include <nlohmann/json.hpp>
 
-#include "Tile.h"
-#include "BlockTile.h"
+#include "TileObject.h"
+#include "Block.h"
+#include "Coin.h"
+#include "Enemy.h"
+#include "Spike.h"
+#include "SFML/Graphics/Text.hpp"
 
 
-LevelScene::LevelScene(sf::Window* window)
+LevelScene::LevelScene(Game* game, PlayerData& playerData, sf::Window* window, int levelId) 
 {
+    this->game = game;
+    mainFont = sf::Font("Assets/ARIAL.TTF");
+    this->playerData = &playerData;
+    if (levelId == 0)
+    {
+        backgroundTexture = sf::Texture("Assets/Background" + std::to_string(levelId) + ".png");
+        backgroundSprite = sf::Sprite(backgroundTexture);
+    }
     currentWindow = window;
     camera.setSize({640, 480});
     initPlayer();
+    initUI();
     initMap();
+    
 }
 
 LevelScene::~LevelScene()
@@ -21,9 +35,30 @@ LevelScene::~LevelScene()
     delete player;
 }
 
-const std::vector<std::unique_ptr<Tile>>& LevelScene::getAllTiles() const
+const std::vector<std::unique_ptr<TileObject>>& LevelScene::getAllTiles() const
 {
     return tiles;
+}
+
+void LevelScene::initUI()
+{
+    healthText = sf::Text(mainFont, "Health " + std::to_string(player->getHealth()), 24);
+    healthText.setPosition({10.f, 40.f});
+    healthText.setFillColor(sf::Color::White);
+    healthText.setOutlineColor(sf::Color::Black);
+    healthText.setOutlineThickness(2.f);
+    
+    loseText = sf::Text(mainFont, "You Died!", 64);
+    loseText.setPosition({currentWindow->getSize().x / 2.f - loseText.getGlobalBounds().size.x /2.f, 
+        currentWindow->getSize().y / 2.f - loseText.getGlobalBounds().size.y /2.f});
+    loseText.setFillColor(sf::Color::White);
+    loseText.setOutlineColor(sf::Color::Black);
+    loseText.setOutlineThickness(4.f);
+    
+    returnToMenuButton = std::make_unique<UIButton>([this]() { game->goToSelectorScreen(); });
+    returnToMenuButton->moveToPosition(sf::Vector2f(currentWindow->getSize().x / 2.f - returnToMenuButton->getLocalBounds().size.x /2.f, 
+        currentWindow->getSize().y / 2.f - returnToMenuButton->getLocalBounds().size.y /2.f + 150.f));
+    
 }
 
 
@@ -54,8 +89,16 @@ void LevelScene::initMap()
                 case 0: 
                     break;
                 case 1: 
-                    tiles.push_back(std::make_unique<BlockTile>(x, y));
-                    tiles.back()->setPosition(position);
+                    tiles.push_back(std::make_unique<Block>(position, 32.f));
+                    break;
+                case 2: 
+                    tiles.push_back(std::make_unique<Coin>(position, 32.f));
+                    break;
+                case 3: 
+                    tiles.push_back(std::make_unique<Spike>(position, 32.f));
+                    break;
+                case 4: 
+                    tiles.push_back(std::make_unique<Enemy>(this, position, 32.f));
                     break;
                 default:
                     break;
@@ -71,6 +114,12 @@ void LevelScene::initMap()
 void LevelScene::render(sf::RenderTarget& target)
 {
     Scene::render(target);
+    
+    
+    target.setView(target.getDefaultView());
+    target.draw(backgroundSprite);
+    healthText.setString("Health " + std::to_string(player->getHealth()));
+    target.draw(healthText);
     target.setView(camera);
     player->render(target);
 
@@ -81,17 +130,73 @@ void LevelScene::render(sf::RenderTarget& target)
             tile->render(target);
         }
     }
-    //block->render(target);
+    
+    if (isDied == true)
+    {
+        target.setView(target.getDefaultView());
+        target.draw(loseText);
+        returnToMenuButton->render(target);
+    }
+    
 }
 void LevelScene::handleEvents(const sf::Event& event)
 {
     Scene::handleEvents(event);
+    if (isDied == true)
+    {
+        returnToMenuButton->handleEvents(event);
+        return;
+    }
     player->handleEvents(event);
 }
 void LevelScene::update(sf::Time deltaTime)
 {
+    
+    if (isDied == true)
+    {
+        return;
+    }
+    for (const auto& tile : tiles)
+    {
+        if (tile)
+        {
+            tile->update(deltaTime);
+        }
+    }
+    
     player->update(deltaTime);
-    std::cout << deltaTime.asSeconds() << std::endl;
     camera.setCenter(player->getPosition());
+    updateMap();
+}
+
+void LevelScene::updateMap()
+{
+    for (auto& tile : tiles)
+    {
+        if (tile && tile->destroyed == true)
+        {
+            // std::cout<< "Destroyed" << std::endl;
+            tile.reset();
+        }
+    }
+}
+
+void LevelScene::loseScreen()
+{
+    isDied = true;
+}
+
+PlayerData* LevelScene::getPlayerData()
+{
+    return this->playerData;
+}
+
+bool LevelScene::isPointUnderMap(sf::Vector2f point)
+{
+    if (point.y > mapHeight * 32.f + 512.f)
+    {
+        return true;
+    }
+    return false;
 }
 

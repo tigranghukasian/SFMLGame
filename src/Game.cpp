@@ -3,19 +3,40 @@
 #include <iostream>
 
 #include "LevelScene.h"
+#include "PlayerData.h"
 #include "SelectorScene.h"
+
 
 
 void Game::initializeWindow()
 {
-    videoMode = sf::VideoMode({640, 480});
-    window = sf::RenderWindow(videoMode, "SFML Game");
+    mainFont = sf::Font("Assets/ARIAL.TTF");
+    videoMode = sf::VideoMode({1200, 900});
+    window = sf::RenderWindow(videoMode, "SFML Game", sf::Style::Titlebar | sf::Style::Close);
     window.setFramerateLimit(60);
+    
+    
 }
 
-void Game::initializeFirstScene()
+void Game::initializeData()
 {
-    currentScene = std::make_unique<LevelScene>(&window);
+    playerData = std::make_unique<PlayerData>();
+    coinText = sf::Text(mainFont, "Coin " + std::to_string(playerData.get()->coins), 24);
+    coinText.setPosition({10.f, 10.f});
+    coinText.setFillColor(sf::Color::White);
+    coinText.setOutlineColor(sf::Color::Black);
+    coinText.setOutlineThickness(2.f);
+}
+
+void Game::goToSelectorScreen()
+{
+    //currentScene = std::make_unique<LevelScene>(this, *playerData, &window, 0);
+    currentScene = std::make_unique<SelectorScene>(this, *playerData, &window);
+}
+
+void Game::goToLevelScene(int levelId)
+{
+    currentScene = std::make_unique<LevelScene>(this, *playerData, &window, levelId);
 }
 
 void Game::update(sf::Time deltaTime)
@@ -30,6 +51,11 @@ void Game::render()
     //Render Scnee
     
     currentScene->render(window);
+    
+    window.setView(window.getDefaultView());
+    if (playerData) 
+        coinText.setString("Coin " + std::to_string(playerData->coins));
+    window.draw(coinText);
     
     window.display();
 }

@@ -372,20 +372,40 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\BlockTile.cpp" />
-    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\BlockTile.h" />
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Block.cpp" />
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Block.h" />
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\BoxCollisionComponent.cpp" />
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\BoxCollisionComponent.h" />
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Coin.cpp" />
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Coin.h" />
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\CollisionComponent.cpp" />
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\CollisionComponent.h" />
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Countdown.cpp" />
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Countdown.h" />
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Enemy.cpp" />
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Enemy.h" />
     <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Game.cpp" />
     <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Game.h" />
     <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\LevelScene.cpp" />
     <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\LevelScene.h" />
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\LevelSelect.cpp" />
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\LevelSelect.h" />
     <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Player.cpp" />
     <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Player.h" />
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\PlayerData.cpp" />
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\PlayerData.h" />
     <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Scene.cpp" />
     <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Scene.h" />
     <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\SelectorScene.cpp" />
     <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\SelectorScene.h" />
-    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Tile.cpp" />
-    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Tile.h" />
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Spike.cpp" />
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\Spike.h" />
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\TileObject.cpp" />
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\TileObject.h" />
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\TriangleCollisionComponent.cpp" />
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\TriangleCollisionComponent.h" />
+    <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\UIButton.cpp" />
+    <ClInclude Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\UIButton.h" />
     <ClCompile Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\src\main.cpp" />
     <Natvis Include="C:\Users\urakh\Documents\LabaUnrealCourse\SFMLGame\build\_deps\json-src\nlohmann_json.natvis">
     </Natvis>
