@@ -35,6 +35,7 @@ private:\
     bool isGrounded;
     
     float health = 3;
+    float maxHealth = 3;
     
     //constdest
 public:
@@ -57,6 +58,7 @@ public:
     void updatePhysics();
     void checkCollisionCustomAction(TileObject* tileObject);
     int getHealth() const;
+    int getMaxHealth() const;
     void updateHealth(int changeAmount);
 };
 

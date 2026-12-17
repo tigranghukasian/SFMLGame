@@ -13,7 +13,7 @@ void Game::initializeWindow()
     mainFont = sf::Font("Assets/ARIAL.TTF");
     videoMode = sf::VideoMode({1200, 900});
     window = sf::RenderWindow(videoMode, "SFML Game", sf::Style::Titlebar | sf::Style::Close);
-    window.setFramerateLimit(60);
+    window.setFramerateLimit(250);
     
     
 }
@@ -21,9 +21,9 @@ void Game::initializeWindow()
 void Game::initializeData()
 {
     playerData = std::make_unique<PlayerData>();
-    coinText = sf::Text(mainFont, "Coin " + std::to_string(playerData.get()->coins), 24);
-    coinText.setPosition({10.f, 10.f});
-    coinText.setFillColor(sf::Color::White);
+    coinText = sf::Text(mainFont, "Coin " + std::to_string(playerData.get()->coins), 48);
+    coinText.setPosition({15.f, 15.f});
+    coinText.setFillColor(sf::Color::Yellow);
     coinText.setOutlineColor(sf::Color::Black);
     coinText.setOutlineThickness(2.f);
 }

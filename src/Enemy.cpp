@@ -39,6 +39,7 @@ void Enemy::update(sf::Time deltaTime)
             break;
         }
     }
+    if (collisionComponent)
+        collisionComponent->get()->refresh(&sprite);
     
-    collisionComponent->refresh(&sprite);
 }

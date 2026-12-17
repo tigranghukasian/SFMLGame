@@ -24,19 +24,21 @@ private:
     
     int mapWidth;
     int mapHeight;
+    int levelId;
     
     float tileSize = 32;
     
     bool isDied;
+    bool isWon;
     
     sf::Font mainFont;
     sf::Text healthText{mainFont, "Health 3", 24};
-    sf::Text loseText{mainFont, "You Died!", 64};
+    sf::Text endGameText{mainFont, "You Died!", 64};
     
     std::unique_ptr<UIButton> returnToMenuButton;
     
 public:
-    std::string levelDataName;
+    
     
     //constdest
 public:
@@ -58,6 +60,7 @@ private:
     
 public:
     void loseScreen();
+    void winScreen();
     PlayerData* getPlayerData();
     bool isPointUnderMap(sf::Vector2f point);
 };

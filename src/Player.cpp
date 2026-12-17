@@ -5,6 +5,8 @@
 
 #include "Coin.h"
 #include "Enemy.h"
+#include "Finish.h"
+#include "Heart.h"
 #include "Spike.h"
 #include "SFML/Graphics/RenderTarget.hpp"
 
@@ -184,11 +186,30 @@ void Player::checkCollisionCustomAction(TileObject* tileObject)
         updateHealth(-1);
         //std::cout << "Damage" << std::endl;
     }
+    if (dynamic_cast<Heart*>(tileObject))
+    {
+        if (health + 1 <= maxHealth)
+        {
+            tileObject->destroyed = true;
+            updateHealth(1);
+        }
+        
+    }
+    if (dynamic_cast<Finish*>(tileObject))
+    {
+        currentLevelScene->winScreen();
+        
+    }
 }
 
 int Player::getHealth() const
 {
     return health;
+}
+
+int Player::getMaxHealth() const
+{
+    return maxHealth;
 }
 
 void Player::updateHealth(int changeAmount)
@@ -203,6 +224,10 @@ void Player::updateHealth(int changeAmount)
         health = 0;
         //Lose Screen
         currentLevelScene->loseScreen();
+    }
+    if (health > maxHealth)
+    {
+        health = maxHealth;
     }
 }
 

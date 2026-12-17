@@ -26,11 +26,16 @@ sf::FloatRect TileObject::getBounds()
 
 std::optional<sf::Vector2f> TileObject::getCollisionComponentOverlap(sf::FloatRect rect)
 {
-    return collisionComponent->getOverlap(rect);
+    if (!collisionComponent)
+        return std::nullopt;
+
+    return collisionComponent->get()->getOverlap(rect);
 }
 
 void TileObject::update(sf::Time deltaTime)
 {
-    collisionComponent->refresh(&sprite);
+    if (collisionComponent)
+        collisionComponent->get()->refresh(&sprite);
+    
 }
 

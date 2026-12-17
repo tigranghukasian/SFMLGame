@@ -1,7 +1,0 @@
-# CMake generation dependency list for this directory.
-C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/CMakeFiles/cmake.verify_globs
-C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/mbedtls-src/pkgconfig/CMakeLists.txt
-C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/mbedtls-src/pkgconfig/JoinPaths.cmake
-C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/mbedtls-src/pkgconfig/mbedcrypto.pc.in
-C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/mbedtls-src/pkgconfig/mbedtls.pc.in
-C:/Users/urakh/Documents/LabaUnrealCourse/SFMLGame/build/_deps/mbedtls-src/pkgconfig/mbedx509.pc.in

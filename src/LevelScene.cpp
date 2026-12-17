@@ -8,6 +8,8 @@
 #include "Block.h"
 #include "Coin.h"
 #include "Enemy.h"
+#include "Finish.h"
+#include "Heart.h"
 #include "Spike.h"
 #include "SFML/Graphics/Text.hpp"
 
@@ -15,13 +17,11 @@
 LevelScene::LevelScene(Game* game, PlayerData& playerData, sf::Window* window, int levelId) 
 {
     this->game = game;
+    this->levelId = levelId;
     mainFont = sf::Font("Assets/ARIAL.TTF");
     this->playerData = &playerData;
-    if (levelId == 0)
-    {
-        backgroundTexture = sf::Texture("Assets/Background" + std::to_string(levelId) + ".png");
-        backgroundSprite = sf::Sprite(backgroundTexture);
-    }
+    backgroundTexture = sf::Texture("Assets/Background" + std::to_string(levelId) + ".png");
+    backgroundSprite = sf::Sprite(backgroundTexture);
     currentWindow = window;
     camera.setSize({640, 480});
     initPlayer();
@@ -42,18 +42,18 @@ const std::vector<std::unique_ptr<TileObject>>& LevelScene::getAllTiles() const
 
 void LevelScene::initUI()
 {
-    healthText = sf::Text(mainFont, "Health " + std::to_string(player->getHealth()), 24);
-    healthText.setPosition({10.f, 40.f});
-    healthText.setFillColor(sf::Color::White);
+    healthText = sf::Text(mainFont, "Health " + std::to_string(player->getHealth()), 48);
+    healthText.setPosition({15.f, 70.f});
+    healthText.setFillColor(sf::Color::Green);
     healthText.setOutlineColor(sf::Color::Black);
     healthText.setOutlineThickness(2.f);
     
-    loseText = sf::Text(mainFont, "You Died!", 64);
-    loseText.setPosition({currentWindow->getSize().x / 2.f - loseText.getGlobalBounds().size.x /2.f, 
-        currentWindow->getSize().y / 2.f - loseText.getGlobalBounds().size.y /2.f});
-    loseText.setFillColor(sf::Color::White);
-    loseText.setOutlineColor(sf::Color::Black);
-    loseText.setOutlineThickness(4.f);
+    endGameText = sf::Text(mainFont, "You Died!", 64);
+    endGameText.setPosition({currentWindow->getSize().x / 2.f - endGameText.getGlobalBounds().size.x /2.f, 
+        currentWindow->getSize().y / 2.f - endGameText.getGlobalBounds().size.y /2.f});
+    endGameText.setFillColor(sf::Color::Red);
+    endGameText.setOutlineColor(sf::Color::Black);
+    endGameText.setOutlineThickness(4.f);
     
     returnToMenuButton = std::make_unique<UIButton>([this]() { game->goToSelectorScreen(); });
     returnToMenuButton->moveToPosition(sf::Vector2f(currentWindow->getSize().x / 2.f - returnToMenuButton->getLocalBounds().size.x /2.f, 
@@ -70,7 +70,7 @@ void LevelScene::initPlayer()
 
 void LevelScene::initMap()
 {
-    std::ifstream f("Assets/MapData/TestLevel.json");
+    std::ifstream f("Assets/MapData/Level"  + std::to_string(levelId) + ".json");
     nlohmann::json mapData = nlohmann::json::parse(f);
     mapWidth = mapData.at("width");
     mapHeight = mapData.at("height");
@@ -89,7 +89,7 @@ void LevelScene::initMap()
                 case 0: 
                     break;
                 case 1: 
-                    tiles.push_back(std::make_unique<Block>(position, 32.f));
+                    tiles.push_back(std::make_unique<Block>(levelId, position, 32.f));
                     break;
                 case 2: 
                     tiles.push_back(std::make_unique<Coin>(position, 32.f));
@@ -99,6 +99,12 @@ void LevelScene::initMap()
                     break;
                 case 4: 
                     tiles.push_back(std::make_unique<Enemy>(this, position, 32.f));
+                    break;
+                case 5: 
+                    tiles.push_back(std::make_unique<Finish>(position, 32.f));
+                    break;
+                case 6: 
+                    tiles.push_back(std::make_unique<Heart>(position, 32.f));
                     break;
                 default:
                     break;
@@ -118,8 +124,8 @@ void LevelScene::render(sf::RenderTarget& target)
     
     target.setView(target.getDefaultView());
     target.draw(backgroundSprite);
-    healthText.setString("Health " + std::to_string(player->getHealth()));
-    target.draw(healthText);
+    
+    
     target.setView(camera);
     player->render(target);
 
@@ -131,10 +137,26 @@ void LevelScene::render(sf::RenderTarget& target)
         }
     }
     
+    target.setView(target.getDefaultView());
+    target.draw(healthText);
+    
+    healthText.setString("Health " + std::to_string(player->getHealth()) + "/" + std::to_string(player->getMaxHealth()));
     if (isDied == true)
     {
         target.setView(target.getDefaultView());
-        target.draw(loseText);
+        target.draw(endGameText);
+        returnToMenuButton->render(target);
+    }
+    else if (isWon == true)
+    {
+        target.setView(target.getDefaultView());
+        endGameText = sf::Text(mainFont, "You Won!", 64);
+        endGameText.setPosition({currentWindow->getSize().x / 2.f - endGameText.getGlobalBounds().size.x /2.f, 
+            currentWindow->getSize().y / 2.f - endGameText.getGlobalBounds().size.y /2.f});
+        endGameText.setFillColor(sf::Color::Green);
+        endGameText.setOutlineColor(sf::Color::Black);
+        endGameText.setOutlineThickness(4.f);
+        target.draw(endGameText);
         returnToMenuButton->render(target);
     }
     
@@ -142,7 +164,7 @@ void LevelScene::render(sf::RenderTarget& target)
 void LevelScene::handleEvents(const sf::Event& event)
 {
     Scene::handleEvents(event);
-    if (isDied == true)
+    if (isDied == true || isWon == true)
     {
         returnToMenuButton->handleEvents(event);
         return;
@@ -152,7 +174,7 @@ void LevelScene::handleEvents(const sf::Event& event)
 void LevelScene::update(sf::Time deltaTime)
 {
     
-    if (isDied == true)
+    if (isDied == true|| isWon == true)
     {
         return;
     }
@@ -184,6 +206,12 @@ void LevelScene::updateMap()
 void LevelScene::loseScreen()
 {
     isDied = true;
+}
+
+void LevelScene::winScreen()
+{
+    playerData->unlockedLevel++;
+    isWon = true;
 }
 
 PlayerData* LevelScene::getPlayerData()

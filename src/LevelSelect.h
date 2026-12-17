@@ -18,9 +18,11 @@ private:
     sf::Sprite sprite = sf::Sprite(texture);
     std::function<void()> onClick;
     
+    bool isUnlocked = false;
+    
     //constdest
 public:
-    LevelSelect(int levelId, std::function<void()>);
+    LevelSelect(int levelId, int unlockedLevel,std::function<void()>);
     
     //functions
     

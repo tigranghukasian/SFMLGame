@@ -4,5 +4,5 @@
 class Block : public TileObject
 {
 public:
-    Block(sf::Vector2f position, const float tileSize);
+    Block(int levelId, sf::Vector2f position, const float tileSize);
 };

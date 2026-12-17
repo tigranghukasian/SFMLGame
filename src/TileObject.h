@@ -15,7 +15,7 @@ protected:
     sf::Sprite sprite = sf::Sprite(texture);
     
     float tileSize;
-    std::unique_ptr<CollisionComponent> collisionComponent;
+    std::optional<std::unique_ptr<CollisionComponent>> collisionComponent;
     
 public:
     bool destroyed = false;

@@ -1,5 +1,9 @@
-# CMake build folders
-build/
+# Build output: ignore everything in build...
+build/*
+# ...except your game's assets, which currently live there
+!build/Assets/
+
+# Other CMake build folders
 cmake-build-*/
 out/
 
@@ -12,11 +16,13 @@ out/
 *.user
 *.suo
 
-# Compiled files (in case any end up outside build/)
+# Compiled files and debug symbols, wherever they end up
 *.exe
 *.pdb
-*.obj
 *.ilk
+*.obj
+*.lib
+*.exp
 
 # OS junk
 Thumbs.db
