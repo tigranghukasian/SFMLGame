@@ -6,7 +6,7 @@ To build the project, you need CMake, git and C++ compiler and internet connecti
 
 Run this command 
 
-cmake build
+cmake build main
 
 in the main directory
 
