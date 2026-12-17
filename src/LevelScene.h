@@ -28,8 +28,8 @@ private:
     
     float tileSize = 32;
     
-    bool isDied;
-    bool isWon;
+    bool isDied = false;
+    bool isWon = false;
     
     sf::Font mainFont;
     sf::Text healthText{mainFont, "Health 3", 24};

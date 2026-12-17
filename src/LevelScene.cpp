@@ -16,8 +16,10 @@
 
 LevelScene::LevelScene(Game* game, PlayerData& playerData, sf::Window* window, int levelId) 
 {
+    
     this->game = game;
     this->levelId = levelId;
+   
     mainFont = sf::Font("Assets/ARIAL.TTF");
     this->playerData = &playerData;
     backgroundTexture = sf::Texture("Assets/Background" + std::to_string(levelId) + ".png");
@@ -27,6 +29,7 @@ LevelScene::LevelScene(Game* game, PlayerData& playerData, sf::Window* window, i
     initPlayer();
     initUI();
     initMap();
+    
     
 }
 
@@ -143,6 +146,7 @@ void LevelScene::render(sf::RenderTarget& target)
     healthText.setString("Health " + std::to_string(player->getHealth()) + "/" + std::to_string(player->getMaxHealth()));
     if (isDied == true)
     {
+        
         target.setView(target.getDefaultView());
         target.draw(endGameText);
         returnToMenuButton->render(target);
@@ -205,11 +209,13 @@ void LevelScene::updateMap()
 
 void LevelScene::loseScreen()
 {
+    
     isDied = true;
 }
 
 void LevelScene::winScreen()
 {
+    
     playerData->unlockedLevel++;
     isWon = true;
 }

@@ -36,6 +36,7 @@ void Game::goToSelectorScreen()
 
 void Game::goToLevelScene(int levelId)
 {
+   
     currentScene = std::make_unique<LevelScene>(this, *playerData, &window, levelId);
 }
 
